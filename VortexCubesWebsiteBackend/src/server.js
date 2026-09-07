@@ -17,10 +17,14 @@ dotenv.config();
 const app = express();
 const port = process.env.PORT || 5000;
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
+const allowedOrigins = [
+  ...clientOrigin.split(',').map((origin) => origin.trim()),
+  'https://vortex-cubes-nine.vercel.app',
+];
 
 app.use(
   cors({
-    origin: clientOrigin.split(',').map((origin) => origin.trim()),
+    origin: [...new Set(allowedOrigins)],
     credentials: true,
   })
 );
