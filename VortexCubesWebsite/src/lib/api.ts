@@ -1,5 +1,8 @@
 const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
+  import.meta.env.VITE_API_BASE_URL ||
+  (import.meta.env.PROD
+    ? 'https://vortexcubes.onrender.com/api'
+    : 'http://localhost:5000/api');
 
 export const TOKEN_KEY = 'vortex_auth_token';
 
