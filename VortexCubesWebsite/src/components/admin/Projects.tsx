@@ -110,7 +110,6 @@ const Projects: React.FC = () => {
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [formData, setFormData] = useState<ProjectFormData>(EMPTY_FORM);
   const [search, setSearch] = useState('');
-  const [statusFilter, setStatusFilter] = useState<'All' | ProjectStatus>('All');
   const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [videoPreview, setVideoPreview] = useState<string | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -123,7 +122,16 @@ const Projects: React.FC = () => {
   useEffect(() => {
     adminApi
       .projects()
-      .then(setProjects)
+      .then((res: any) => {
+        const items = Array.isArray(res)
+          ? res
+          : Array.isArray(res?.data)
+            ? res.data
+            : Array.isArray(res?.projects)
+              ? res.projects
+              : [];
+        setProjects(items);
+      })
       .catch((error) => {
         console.error(error);
         alert(error instanceof Error ? error.message : 'Failed to load projects');
@@ -184,12 +192,9 @@ const Projects: React.FC = () => {
         project.client.toLowerCase().includes(query) ||
         project.technologies.toLowerCase().includes(query);
 
-      const matchesStatus =
-        statusFilter === 'All' || project.status === statusFilter;
-
-      return matchesSearch && matchesStatus;
+      return matchesSearch;
     });
-  }, [projects, search, statusFilter]);
+  }, [projects, search]);
 
   /* =======================================================
      PAGINATION
@@ -223,35 +228,18 @@ const Projects: React.FC = () => {
     goToPage(totalPages);
   };
 
-  // Reset to first page when filters change
+  // Reset to first page when search changes
   useEffect(() => {
     setCurrentPage(1);
-  }, [search, statusFilter]);
+  }, [search]);
 
   /* =======================================================
-     STATISTICS
+     STATISTICS (Total Projects Only)
   ======================================================= */
 
   const statistics = useMemo(() => {
-    const total = projects.length;
-
-    const completed = projects.filter(
-      (project) => project.status === 'Completed'
-    ).length;
-
-    const inProgress = projects.filter(
-      (project) => project.status === 'In Progress'
-    ).length;
-
-    const review = projects.filter(
-      (project) => project.status === 'Review'
-    ).length;
-
     return {
-      total,
-      completed,
-      inProgress,
-      review,
+      total: projects.length,
     };
   }, [projects]);
 
@@ -682,7 +670,7 @@ const Projects: React.FC = () => {
     <div className="projects-page">
 
       {/* =================================================
-          HEADER
+         HEADER
       ================================================= */}
 
       <header className="projects-header">
@@ -701,10 +689,10 @@ const Projects: React.FC = () => {
       </header>
 
       {/* =================================================
-          STATISTICS
+         STATISTICS (TOTAL PROJECTS ONLY)
       ================================================= */}
 
-      <div className="projects-stats">
+      <div className="projects-stats-single">
         <div className="projects-stat-card">
           <div className="stat-top">
             <span className="stat-title">TOTAL PROJECTS</span>
@@ -712,34 +700,10 @@ const Projects: React.FC = () => {
           <div className="stat-value">{statistics.total}</div>
           <div className="stat-description">All portfolio items</div>
         </div>
-
-        <div className="projects-stat-card">
-          <div className="stat-top">
-            <span className="stat-title">COMPLETED</span>
-          </div>
-          <div className="stat-value">{statistics.completed}</div>
-          <div className="stat-description">Finished projects</div>
-        </div>
-
-        <div className="projects-stat-card">
-          <div className="stat-top">
-            <span className="stat-title">IN PROGRESS</span>
-          </div>
-          <div className="stat-value">{statistics.inProgress}</div>
-          <div className="stat-description">Active projects</div>
-        </div>
-
-        <div className="projects-stat-card">
-          <div className="stat-top">
-            <span className="stat-title">IN REVIEW</span>
-          </div>
-          <div className="stat-value">{statistics.review}</div>
-          <div className="stat-description">Under review</div>
-        </div>
       </div>
 
       {/* =================================================
-          SEARCH + FILTER
+         SEARCH BAR (FILTER DROPDOWN REMOVED)
       ================================================= */}
 
       <div className="projects-controls">
@@ -753,31 +717,17 @@ const Projects: React.FC = () => {
             className="projects-search-input"
           />
         </div>
-
-        <select
-          value={statusFilter}
-          onChange={(event) =>
-            setStatusFilter(event.target.value as 'All' | ProjectStatus)
-          }
-          className="projects-filter-select"
-        >
-          <option value="All">All Status</option>
-          <option value="Completed">Completed</option>
-          <option value="In Progress">In Progress</option>
-          <option value="Review">Review</option>
-          <option value="On Hold">On Hold</option>
-        </select>
       </div>
 
       {/* =================================================
-          PROJECT GRID
+         PROJECT GRID
       ================================================= */}
 
       {filteredProjects.length === 0 ? (
         <div className="projects-empty">
           <div className="empty-icon">📁</div>
           <h3>No projects found</h3>
-          <p>Try changing your search or filter.</p>
+          <p>Try changing your search.</p>
         </div>
       ) : (
         <>
@@ -799,11 +749,6 @@ const Projects: React.FC = () => {
                     <div className="project-card-image-placeholder">
                       No Image
                     </div>
-                  )}
-
-                  {/* FEATURED */}
-                  {project.featured && (
-                    <span className="project-featured-badge">Featured</span>
                   )}
 
                   {/* CONTENT */}
@@ -1065,17 +1010,6 @@ const Projects: React.FC = () => {
                 </small>
               </div>
 
-              {/* FEATURED */}
-              <label className="modal-checkbox">
-                <input
-                  type="checkbox"
-                  name="featured"
-                  checked={formData.featured}
-                  onChange={handleInputChange}
-                />
-                Show as Featured Project
-              </label>
-
               {/* BUTTONS */}
               <div className="modal-actions">
                 <button
@@ -1095,8 +1029,8 @@ const Projects: React.FC = () => {
                   {isSubmitting
                     ? 'Saving...'
                     : editingProject
-                    ? 'Update Project'
-                    : 'Create Project'}
+                      ? 'Update Project'
+                      : 'Create Project'}
                 </button>
               </div>
             </form>
@@ -1333,13 +1267,12 @@ const projectStyles = `
   }
 
   /* =========================================================
-     STATISTICS
+     STATISTICS (SINGLE ITEM)
   ========================================================= */
 
-  .projects-stats {
+  .projects-stats-single {
     display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: 14px;
+    grid-template-columns: minmax(0, 260px);
     margin-bottom: 20px;
   }
 
@@ -1375,19 +1308,6 @@ const projectStyles = `
     letter-spacing: 0.12em;
   }
 
-  .stat-icon {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    width: 34px;
-    height: 34px;
-    border: 1px solid rgba(255,255,255,0.09);
-    border-radius: 10px;
-    background: rgba(255,255,255,0.055);
-    color: rgba(255,255,255,0.78);
-    font-size: 14px;
-  }
-
   .stat-value {
     margin-top: 14px;
     color: #ffffff;
@@ -1412,7 +1332,6 @@ const projectStyles = `
     display: flex;
     gap: 12px;
     margin-bottom: 20px;
-    flex-wrap: wrap;
   }
 
   .projects-search {
@@ -1451,36 +1370,6 @@ const projectStyles = `
   .projects-search-input:focus {
     border-color: rgba(99,102,241,0.65) !important;
     box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
-  }
-
-  .projects-filter-select {
-    width: 170px;
-    height: 46px;
-    padding: 0 13px;
-    border-radius: 10px;
-    border: 1px solid rgba(255,255,255,0.10);
-    background: rgba(255,255,255,0.045);
-    color: #ffffff;
-    outline: none;
-    font-size: 12px;
-    box-sizing: border-box;
-    transition: all 0.25s ease;
-    appearance: none;
-    -webkit-appearance: none;
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='rgba(255,255,255,0.3)'/%3E%3C/svg%3E");
-    background-repeat: no-repeat;
-    background-position: right 13px center;
-    cursor: pointer;
-  }
-
-  .projects-filter-select:focus {
-    border-color: rgba(99,102,241,0.65) !important;
-    box-shadow: 0 0 0 3px rgba(99,102,241,0.08);
-  }
-
-  .projects-filter-select option {
-    background: #111116;
-    color: #ffffff;
   }
 
   /* =========================================================
@@ -1598,32 +1487,6 @@ const projectStyles = `
     border: 1px solid rgba(99,102,241,0.15);
     color: #a5b4fc;
     font-size: 9px;
-  }
-
-  .project-card-progress {
-    margin-top: 20px;
-  }
-
-  .progress-header {
-    display: flex;
-    justify-content: space-between;
-    margin-bottom: 7px;
-    color: rgba(255,255,255,0.40);
-    font-size: 10px;
-  }
-
-  .progress-bar {
-    height: 6px;
-    border-radius: 999px;
-    background: rgba(255,255,255,0.07);
-    overflow: hidden;
-  }
-
-  .progress-fill {
-    height: 100%;
-    border-radius: 999px;
-    background: linear-gradient(90deg, #2563eb, #6366f1);
-    transition: width 0.5s ease;
   }
 
   .project-card-actions {
@@ -2092,10 +1955,6 @@ const projectStyles = `
   ========================================================= */
 
   @media (max-width: 1100px) {
-    .projects-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-
     .projects-grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
@@ -2125,9 +1984,8 @@ const projectStyles = `
       font-size: 11px !important;
     }
 
-    .projects-stats {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
+    .projects-stats-single {
+      grid-template-columns: 1fr;
     }
 
     .projects-stat-card {
@@ -2163,17 +2021,8 @@ const projectStyles = `
       margin-top: 72px;
     }
 
-    .projects-stats {
+    .projects-stats-single {
       grid-template-columns: 1fr;
-      gap: 10px;
-    }
-
-    .projects-controls {
-      flex-direction: column;
-    }
-
-    .projects-filter-select {
-      width: 100%;
     }
 
     .pagination-controls {

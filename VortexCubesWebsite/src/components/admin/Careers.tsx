@@ -483,20 +483,6 @@ const Careers: React.FC = () => {
                 />
               </div>
 
-              {/* FEATURED */}
-              <label className="featured-check">
-                <input
-                  type="checkbox"
-                  name="featured"
-                  checked={formData.featured}
-                  onChange={handleChange}
-                />
-                <span>
-                  <strong>Featured Hiring</strong>
-                  <small>Highlight this job on the careers page.</small>
-                </span>
-              </label>
-
               {/* ACTIONS */}
               <div className="form-actions">
                 <button
