@@ -12,8 +12,9 @@ export function normalizeAssetUrl(assetUrl?: string) {
   try {
     const url = new URL(assetUrl, window.location.origin);
     const isLocalHost = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+    const isUploadPath = url.pathname.startsWith('/uploads/');
 
-    if (isLocalHost && import.meta.env.PROD) {
+    if ((isLocalHost || isUploadPath) && import.meta.env.PROD) {
       return `${API_ORIGIN}${url.pathname}${url.search}`;
     }
 
