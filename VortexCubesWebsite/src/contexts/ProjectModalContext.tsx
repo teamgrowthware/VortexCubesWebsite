@@ -1,19 +1,24 @@
 /* eslint-disable react-refresh/only-export-components */
 import { createContext, useContext, useState, useCallback, type ReactNode } from 'react';
-import type { Project } from '../data/projects';
+import type { AdminProject } from '../lib/api';
+
+export type ModalProject = AdminProject & {
+  title?: string;
+  fullDescription?: string;
+};
 
 interface ProjectModalContextValue {
-  selectedProject: Project | null;
-  openModal: (project: Project) => void;
+  selectedProject: ModalProject | null;
+  openModal: (project: ModalProject) => void;
   closeModal: () => void;
 }
 
 const ProjectModalContext = createContext<ProjectModalContextValue | null>(null);
 
 export function ProjectModalProvider({ children }: { children: ReactNode }) {
-  const [selectedProject, setSelectedProject] = useState<Project | null>(null);
+  const [selectedProject, setSelectedProject] = useState<ModalProject | null>(null);
 
-  const openModal = useCallback((project: Project) => {
+  const openModal = useCallback((project: ModalProject) => {
     setSelectedProject(project);
     document.body.style.overflow = 'hidden';
   }, []);

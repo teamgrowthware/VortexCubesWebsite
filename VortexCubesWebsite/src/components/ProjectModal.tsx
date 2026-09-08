@@ -64,11 +64,40 @@ export default function ProjectModal() {
             </div>
 
             <div className="modal-body">
-              <h2 className="gradient-text">{selectedProject.title}</h2>
+              <div className="modal-heading">
+                <div>
+                  <p className="modal-eyebrow">Project Details</p>
+                  <h2 className="gradient-text">{selectedProject.title || selectedProject.name}</h2>
+                  <p className="modal-client">{selectedProject.client}</p>
+                </div>
+                <span className="modal-status">{selectedProject.status}</span>
+              </div>
 
-              <p className="modal-description">{selectedProject.fullDescription}</p>
+              <p className="modal-description">
+                {selectedProject.fullDescription || selectedProject.details || selectedProject.description}
+              </p>
 
+              {selectedProject.technologies && (
+                <div className="modal-section">
+                  <p className="modal-eyebrow">Technology Stack</p>
+                  <div className="modal-tags">
+                    {selectedProject.technologies.split(',').map((technology) => (
+                      <span key={technology.trim()}>{technology.trim()}</span>
+                    ))}
+                  </div>
+                </div>
+              )}
 
+              {selectedProject.projectLink && (
+                <a
+                  className="modal-demo-link"
+                  href={selectedProject.projectLink}
+                  target="_blank"
+                  rel="noreferrer"
+                >
+                  View Live Project <span aria-hidden="true">↗</span>
+                </a>
+              )}
             </div>
           </motion.div>
         </motion.div>

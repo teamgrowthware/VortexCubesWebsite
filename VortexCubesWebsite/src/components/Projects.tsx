@@ -16,12 +16,13 @@ function ProjectCard({
     openModal({
       ...project,
       title: project.name,
-    } as any);
+      fullDescription: project.details || project.description,
+    });
   };
 
   return (
     <motion.div
-      className="card gradient-border bg-dark overflow-hidden flex flex-col"
+      className="card gradient-border bg-dark overflow-hidden flex flex-col h-full"
       style={{
         cursor: 'pointer',
         willChange: 'transform',
@@ -40,7 +41,7 @@ function ProjectCard({
       onClick={handleCardClick}
     >
       {/* Card Header */}
-      <div className="px-5 pt-5 pb-3">
+      <div className="order-2 px-5 pt-5 pb-5 min-h-[132px]">
         <h3 className="text-base font-semibold gradient-text mb-1 line-clamp-1">
           {project.name}
         </h3>
@@ -52,9 +53,10 @@ function ProjectCard({
 
       {/* Project Image */}
       <div
-        className="mx-5 mb-5 mt-4 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center relative"
+        className="order-1 mx-5 mt-5 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center relative"
         style={{
-          height: '180px',
+          height: '210px',
+          minHeight: '210px',
         }}
       >
         {project.image ? (
