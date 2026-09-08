@@ -40,24 +40,9 @@ function ProjectCard({
       }}
       onClick={handleCardClick}
     >
-      {/* Card Header */}
-      <div className="order-2 px-5 pt-5 pb-5 min-h-[132px]">
-        <h3 className="text-base font-semibold gradient-text mb-1 line-clamp-1">
-          {project.name}
-        </h3>
-
-        <p className="text-sm text-text-light leading-snug line-clamp-2">
-          {project.description}
-        </p>
-      </div>
-
-      {/* Project Image */}
       <div
-        className="order-1 mx-5 mt-5 rounded-xl overflow-hidden bg-white/5 flex items-center justify-center relative"
-        style={{
-          height: '210px',
-          minHeight: '210px',
-        }}
+        className="order-1 w-full relative bg-white/5 overflow-hidden"
+        style={{ height: '200px' }}
       >
         {project.image ? (
           <img
@@ -67,15 +52,25 @@ function ProjectCard({
             decoding="async"
             className="w-full h-full object-cover block"
             onError={(e) => {
-              // Agar image URL localhost pe load na ho sake
               (e.target as HTMLElement).style.display = 'none';
             }}
           />
         ) : (
-          <div className="text-xs text-white/30 tracking-wide">
+          <div className="w-full h-full flex items-center justify-center text-xs text-white/30 tracking-wide">
             No Image Available
           </div>
         )}
+      </div>
+
+      <div className="order-2 flex flex-col flex-grow p-5 justify-between">
+        <div>
+          <h3 className="text-base font-semibold gradient-text mb-1 line-clamp-1">
+            {project.name}
+          </h3>
+          <p className="text-sm text-text-light leading-snug line-clamp-2">
+            {project.description}
+          </p>
+        </div>
       </div>
     </motion.div>
   );
@@ -94,10 +89,6 @@ const Projects: React.FC = () => {
       .then((res: any) => {
         if (!isMounted) return;
 
-        // Browser console me check karne ke liye
-        console.log('Project API Response:', res);
-
-        // Safe extraction (Chahe direct array ho ya object wrapper)
         const items = Array.isArray(res)
           ? res
           : Array.isArray(res?.data)
@@ -128,24 +119,14 @@ const Projects: React.FC = () => {
   return (
     <section className="section bg-dark">
       <div className="container">
-        {/* Header */}
         <div className="flex flex-col justify-center items-center text-center gap-y-4 mb-10">
-          <div className="badge">
-            Portfolio
-          </div>
-
-          <h2 className="text-h2 font-bold">
-            Recent Projects
-          </h2>
-
+          <div className="badge">Portfolio</div>
+          <h2 className="text-h2 font-bold">Recent Projects</h2>
           <p className="text-lg text-text-light max-w-3xl">
-            Explore our latest work and see how we've helped businesses
-            transform their digital presence with innovative solutions and
-            cutting-edge technology.
+            Explore our latest work and see how we've helped businesses transform their digital presence.
           </p>
         </div>
 
-        {/* Status Handling */}
         {isLoading ? (
           <div className="py-20 text-center text-sm text-white/40">
             Loading latest projects...
@@ -171,7 +152,6 @@ const Projects: React.FC = () => {
           </div>
         )}
 
-        {/* View All Button */}
         <div className="text-center mt-10">
           <motion.a
             href="/portfolio"
