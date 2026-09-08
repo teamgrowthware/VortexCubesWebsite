@@ -16,15 +16,33 @@ dotenv.config();
 
 const app = express();
 const port = process.env.PORT || 5000;
+app.set('trust proxy', 1);
 const clientOrigin = process.env.CLIENT_ORIGIN || 'http://localhost:5173';
-const allowedOrigins = [
+const configuredOrigins = [
   ...clientOrigin.split(',').map((origin) => origin.trim()),
-  'https://vortex-cubes-nine.vercel.app',
 ];
+const allowedOrigins = new Set(configuredOrigins.filter(Boolean));
+
+function isAllowedOrigin(origin) {
+  if (!origin) return true;
+  if (allowedOrigins.has(origin)) return true;
+
+  try {
+    const url = new URL(origin);
+    return (
+      (url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1')) ||
+      (url.protocol === 'https:' && url.hostname.endsWith('.vercel.app'))
+    );
+  } catch {
+    return false;
+  }
+}
 
 app.use(
   cors({
-    origin: [...new Set(allowedOrigins)],
+    origin: (origin, callback) => {
+      callback(null, isAllowedOrigin(origin));
+    },
     credentials: true,
   })
 );

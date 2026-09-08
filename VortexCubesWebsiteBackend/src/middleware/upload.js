@@ -41,6 +41,12 @@ export const projectUpload = multer({
 
 export function fileUrl(req, file) {
   if (!file) return '';
-  const origin = process.env.PUBLIC_API_URL || `${req.protocol}://${req.get('host')}`;
+  const configuredOrigin = process.env.PUBLIC_API_URL?.trim().replace(/\/$/, '');
+  const isLocalOrigin = configuredOrigin && /:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredOrigin);
+  const forwardedProtocol = req.get('x-forwarded-proto')?.split(',')[0]?.trim();
+  const origin =
+    configuredOrigin && !isLocalOrigin
+      ? configuredOrigin
+      : `${forwardedProtocol || req.protocol}://${req.get('host')}`;
   return `${origin}/uploads/${file.filename}`;
 }

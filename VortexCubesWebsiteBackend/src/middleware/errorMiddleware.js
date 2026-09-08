@@ -6,6 +6,10 @@ export function errorHandler(error, req, res, next) {
   const statusCode =
     error.statusCode || (res.statusCode && res.statusCode !== 200 ? res.statusCode : 500);
 
+  if (error.code === 'LIMIT_FILE_SIZE') {
+    return res.status(413).json({ message: 'File is too large. Maximum size is 40 MB.' });
+  }
+
   res.status(statusCode).json({
     message: error.message || 'Server error.',
   });
