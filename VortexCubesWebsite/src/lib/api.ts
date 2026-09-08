@@ -4,6 +4,29 @@ const API_BASE_URL =
     ? 'https://vortexcubes.onrender.com/api'
     : 'http://localhost:5000/api');
 
+const API_ORIGIN = new URL(API_BASE_URL).origin;
+
+export function normalizeAssetUrl(assetUrl?: string) {
+  if (!assetUrl) return '';
+
+  try {
+    const url = new URL(assetUrl, window.location.origin);
+    const isLocalHost = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
+
+    if (isLocalHost && import.meta.env.PROD) {
+      return `${API_ORIGIN}${url.pathname}${url.search}`;
+    }
+
+    if (url.protocol === 'http:' && window.location.protocol === 'https:') {
+      url.protocol = 'https:';
+    }
+
+    return url.toString();
+  } catch {
+    return assetUrl;
+  }
+}
+
 export const TOKEN_KEY = 'vortex_auth_token';
 
 type RequestOptions = RequestInit & {
@@ -171,7 +194,14 @@ export type AdminMessage = {
 
 export const adminApi = {
   dashboard: () => apiRequest<AdminDashboard>('/admin/dashboard'),
-  projects: () => apiRequest<AdminProject[]>('/admin/projects', { token: null }),
+  projects: async () => {
+    const projects = await apiRequest<AdminProject[]>('/admin/projects', { token: null });
+    return projects.map((project) => ({
+      ...project,
+      image: normalizeAssetUrl(project.image),
+      video: normalizeAssetUrl(project.video),
+    }));
+  },
   saveProject: (id: string | null, formData: FormData) =>
     apiRequest<AdminProject>(id ? `/admin/projects/${id}` : '/admin/projects', {
       method: id ? 'PUT' : 'POST',
