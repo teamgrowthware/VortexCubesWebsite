@@ -344,23 +344,6 @@ const Login: React.FC = () => {
 
               Remember me
             </label>
-
-            <button
-              type="button"
-              onClick={() => {
-                alert('Forgot password feature coming soon');
-              }}
-              style={{
-                background: 'transparent',
-                border: 'none',
-                color: '#ffffff',
-                cursor: 'pointer',
-                fontSize: '13px',
-                padding: 0,
-              }}
-            >
-              Forgot Password?
-            </button>
           </div>
 
           {/* Login Button */}
