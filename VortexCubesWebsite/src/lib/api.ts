@@ -1,8 +1,6 @@
-const API_BASE_URL =
-  import.meta.env.VITE_API_BASE_URL ||
-  (import.meta.env.PROD
-    ? 'https://vortexcubes.onrender.com/api'
-    : 'http://localhost:5000/api');
+const API_BASE_URL = import.meta.env.DEV
+  ? 'http://localhost:5000/api'
+  : import.meta.env.VITE_API_BASE_URL || 'http://localhost:5000/api';
 
 const API_ORIGIN = new URL(API_BASE_URL).origin;
 
@@ -14,7 +12,11 @@ export function normalizeAssetUrl(assetUrl?: string) {
     const isLocalHost = url.hostname === 'localhost' || url.hostname === '127.0.0.1';
     const isUploadPath = url.pathname.startsWith('/uploads/');
 
-    if ((isLocalHost || isUploadPath) && import.meta.env.PROD) {
+    if (isUploadPath) {
+      return `${API_ORIGIN}${url.pathname}${url.search}`;
+    }
+
+    if (isLocalHost && import.meta.env.PROD) {
       return `${API_ORIGIN}${url.pathname}${url.search}`;
     }
 

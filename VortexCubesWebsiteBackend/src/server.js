@@ -1,6 +1,6 @@
+import 'dotenv/config';
 import path from 'path';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import express from 'express';
 import rateLimit from 'express-rate-limit';
 import helmet from 'helmet';
@@ -12,7 +12,7 @@ import messageRoutes from './routes/messageRoutes.js';
 import { errorHandler, notFound } from './middleware/errorMiddleware.js';
 // import { seedAdmin } from './seed/admin.js';
 
-dotenv.config();
+// import { seedAdmin } from './seed/admin.js';
 
 const app = express();
 const port = process.env.PORT || 5000;

@@ -1,20 +1,29 @@
-import fs from 'fs';
 import multer from 'multer';
-import path from 'path';
+import { v2 as cloudinary } from 'cloudinary';
+import { CloudinaryStorage } from 'multer-storage-cloudinary';
 
-const uploadDir = path.join(process.cwd(), 'uploads');
+// Configure Cloudinary
+cloudinary.config({
+  cloud_name: process.env.CLOUDINARY_CLOUD_NAME,
+  api_key: process.env.CLOUDINARY_API_KEY,
+  api_secret: process.env.CLOUDINARY_API_SECRET,
+});
 
-if (!fs.existsSync(uploadDir)) {
-  fs.mkdirSync(uploadDir, { recursive: true });
-}
-
-const storage = multer.diskStorage({
-  destination(_req, _file, cb) {
-    cb(null, uploadDir);
-  },
-  filename(_req, file, cb) {
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9.\-_]/g, '_');
-    cb(null, `${Date.now()}-${safeName}`);
+const storage = new CloudinaryStorage({
+  cloudinary: cloudinary,
+  params: async (req, file) => {
+    // Determine the resource_type based on mimetype
+    let resource_type = 'auto';
+    if (file.mimetype.startsWith('video/')) {
+      resource_type = 'video';
+    } else if (file.mimetype.startsWith('image/')) {
+      resource_type = 'image';
+    }
+    
+    return {
+      folder: 'vortexcubes_projects',
+      resource_type: resource_type,
+    };
   },
 });
 
@@ -41,12 +50,6 @@ export const projectUpload = multer({
 
 export function fileUrl(req, file) {
   if (!file) return '';
-  const configuredOrigin = process.env.PUBLIC_API_URL?.trim().replace(/\/$/, '');
-  const isLocalOrigin = configuredOrigin && /:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(configuredOrigin);
-  const forwardedProtocol = req.get('x-forwarded-proto')?.split(',')[0]?.trim();
-  const origin =
-    configuredOrigin && !isLocalOrigin
-      ? configuredOrigin
-      : `${forwardedProtocol || req.protocol}://${req.get('host')}`;
-  return `${origin}/uploads/${file.filename}`;
+  // Cloudinary returns the full secure URL in `file.path`
+  return file.path;
 }

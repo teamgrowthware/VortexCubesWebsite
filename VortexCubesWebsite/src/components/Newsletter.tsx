@@ -81,7 +81,7 @@ const Newsletter: React.FC = () => {
                 />
                 <motion.button
                   type="submit"
-                  className="px-8 h-10 rounded-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold uppercase tracking-tight whitespace-nowrap transition-all shadow-lg hover:shadow-orange-500/25 flex-none text-sm"
+                  className="px-8 h-10 rounded-full border border-orange-500 bg-gradient-to-r from-orange-500 to-amber-500 text-white font-bold uppercase tracking-tight whitespace-nowrap transition-all shadow-lg hover:shadow-orange-500/25 flex-none text-sm"
                   whileHover={{ scale: 1.05 }}
                   whileTap={{ scale: 0.95 }}
                   disabled={status === 'loading'}

@@ -10,6 +10,10 @@ export function errorHandler(error, req, res, next) {
     return res.status(413).json({ message: 'File is too large. Maximum size is 40 MB.' });
   }
 
+  if (statusCode === 500) {
+    console.error('Internal Server Error:', error);
+  }
+
   res.status(statusCode).json({
     message: error.message || 'Server error.',
   });
