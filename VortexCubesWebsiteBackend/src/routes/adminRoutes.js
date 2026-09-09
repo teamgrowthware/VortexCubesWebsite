@@ -33,9 +33,9 @@ router.use(requireAdmin);
 
 router.get('/dashboard', getDashboard);
 
-router.post('/projects', projectUpload, createProject);
-router.put('/projects/:id', projectUpload, updateProject);
-router.delete('/projects/:id', deleteProject);
+router.post('/admin/projects', projectUpload, createProject);
+router.put('/admin/projects/:id', projectUpload, updateProject);
+router.delete('/admin/projects/:id', deleteProject);
 
 router.post('/careers', createCareer);
 router.put('/careers/:id', updateCareer);
