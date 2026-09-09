@@ -31,7 +31,8 @@ function isAllowedOrigin(origin) {
     const url = new URL(origin);
     return (
       (url.protocol === 'http:' && (url.hostname === 'localhost' || url.hostname === '127.0.0.1')) ||
-      (url.protocol === 'https:' && url.hostname.endsWith('.vercel.app'))
+      (url.protocol === 'https:' && url.hostname.endsWith('.vercel.app')) ||
+      (url.protocol === 'https:' && (url.hostname === 'vortexcubes.com' || url.hostname.endsWith('.vortexcubes.com')))
     );
   } catch {
     return false;
