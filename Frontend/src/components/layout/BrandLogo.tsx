@@ -8,10 +8,6 @@ interface BrandLogoProps {
   className?: string;
 }
 
-/**
- * Vector recreation faithfully matched to Vortexcubes' official uploaded VC logo
- * (dominant brand orange #FF741F, sharp geometric V + C monogram).
- */
 export function BrandLogo({
   variant = "dark",
   compact = false,
@@ -25,26 +21,13 @@ export function BrandLogo({
     <span className={cn("inline-flex items-center gap-2.5 select-none", className)}>
       <svg
         width={compact ? 34 : 44}
-        height={compact ? 22 : 28}
-        viewBox="0 0 88 52"
-        fill="none"
+        height={compact ? 20 : 26}
+        viewBox="424 872 426 253"
         aria-hidden="true"
         className="shrink-0"
       >
-        {/* Sharp V in official Vortex Orange #FF741F */}
-        <path
-          d="M2 6L22.5 47L33 25.5L26.5 14L22.5 23L13.2 6H2Z"
-          fill="#FF741F"
-        />
-        <path
-          d="M26 39L41 8L34.5 6L21.5 32.5L26 39Z"
-          fill="#FF741F"
-        />
-        {/* Crisp open C */}
-        <path
-          d="M78.5 15.8C74.7 9.8 68.1 6 60.6 6C48.8 6 39.2 14.9 39.2 26C39.2 37.1 48.8 46 60.6 46C68.2 46 74.9 42.1 78.7 35.9L69.9 31.8C67.8 35.1 64.5 37.2 60.6 37.2C54.3 37.2 49.1 32.2 49.1 26C49.1 19.8 54.3 14.8 60.6 14.8C64.4 14.8 67.6 16.8 69.7 20L78.5 15.8Z"
-          fill={ink}
-        />
+        <path fill="#FF741F" d="M424.5 881.2H470.6L547.7 1020.3L524.5 1062.2Z M536.3 1082.6L619.9 933.4V1015.5L559.6 1124.6Z" />
+        <path fill={ink} d="M638.2 1004.8V923.5A124 124 0 0 1 848.5 941.8H801.8A84.2 84.2 0 0 0 670.5 946.5Z M638.2 1069.7L660.3 1029.6A84.2 84.2 0 0 0 803 1049.6H849.6A124 124 0 0 1 638.2 1069.7Z" />
       </svg>
 
       <span className="flex flex-col leading-none">
