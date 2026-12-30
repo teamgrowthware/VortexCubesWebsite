@@ -1,0 +1,34 @@
+# Dependencies
+node_modules
+.pnp
+.pnp.js
+
+# Testing / builds
+.next/
+out/
+build/
+coverage/
+
+# Environment
+.env
+.env*.local
+!.env.example
+
+# Misc
+.DS_Store
+*.pem
+npm-debug.log*
+yarn-debug.log*
+next-env.d.ts
+*.tsbuildinfo
+
+# Local reference research gallery (do not deploy as project assets)
+public/references/
+
+# Local runtime newsletter store
+.data/
+
+
+*.log
+Vortexcubes-source.zip
+.vercel/
