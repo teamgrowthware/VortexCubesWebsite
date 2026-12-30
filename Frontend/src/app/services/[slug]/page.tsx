@@ -57,7 +57,7 @@ export default async function ServiceDetailPage({
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
       />
       <PageHero
-        artwork="network"
+        artwork={service.artwork}
         title={service.title}
         description={service.description}
         primaryCta={{ label: `Discuss ${service.shortTitle}`, href: "/contact" }}

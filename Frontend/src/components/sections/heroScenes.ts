@@ -1,4 +1,6 @@
+import { illustrations } from "./serviceScenes";
 export type Scene =
+  | keyof typeof illustrations
   | "cubes"
   | "network"
   | "work"
@@ -318,6 +320,10 @@ export function drawScene(
     case "vortex":
       vortex(c, t, small);
       break;
+    default:
+      c.lineJoin = "round";
+      c.lineCap = "round";
+      illustrations[scene](c, t);
   }
   c.restore();
 }

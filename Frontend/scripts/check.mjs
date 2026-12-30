@@ -131,10 +131,22 @@ try {
   );
   assert.ok(routes.length >= 30);
   const links = new Set();
+  const artworkPages = new Map();
   for (const path of routes) {
     const r = await fetch(root + path);
     assert.equal(r.status, 200, path);
     const html = await r.text();
+    const scene = html.match(/data-scene="([^"]+)"/)?.[1];
+    if (path === "/services" || path.startsWith("/services/")) {
+      assert.ok(scene, `Missing service artwork on ${path}`);
+    }
+    if (scene) {
+      assert.ok(
+        !artworkPages.has(scene),
+        `${path} and ${artworkPages.get(scene)} share the same artwork (${scene})`,
+      );
+      artworkPages.set(scene, path);
+    }
     for (const m of html.matchAll(/href="(\/[^"#?]*)/g))
       if (!m[1].startsWith("/_next")) links.add(m[1]);
   }

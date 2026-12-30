@@ -1,5 +1,6 @@
 export interface ServiceItem {
   slug: string;
+  artwork: "code" | "chip" | "storefront" | "phone" | "layers" | "design" | "cloud" | "growth" | "people";
   index: string;
   title: string;
   shortTitle: string;
@@ -19,6 +20,7 @@ export interface ServiceItem {
 export const SERVICES: ServiceItem[] = [
   {
     slug: "software-product-engineering",
+    artwork: "code",
     index: "01",
     title: "Software & Product Engineering",
     shortTitle: "Product Engineering",
@@ -65,6 +67,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "ai-emerging-technologies",
+    artwork: "chip",
     index: "02",
     title: "AI & Emerging Technologies",
     shortTitle: "AI & Automation",
@@ -110,6 +113,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "web-ecommerce",
+    artwork: "storefront",
     index: "03",
     title: "Web & E-commerce",
     shortTitle: "Web & E-commerce",
@@ -151,6 +155,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "mobile-applications",
+    artwork: "phone",
     index: "04",
     title: "Mobile Applications",
     shortTitle: "Mobile Apps",
@@ -192,6 +197,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "enterprise-solutions",
+    artwork: "layers",
     index: "05",
     title: "Enterprise Solutions",
     shortTitle: "ERP, CRM & HRMS",
@@ -233,6 +239,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "ui-ux-creative-design",
+    artwork: "design",
     index: "06",
     title: "UI/UX & Creative Design",
     shortTitle: "UI/UX & Brand",
@@ -275,6 +282,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "cloud-devops",
+    artwork: "cloud",
     index: "07",
     title: "Cloud & DevOps",
     shortTitle: "Cloud & DevOps",
@@ -317,6 +325,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "digital-growth",
+    artwork: "growth",
     index: "08",
     title: "Digital Growth",
     shortTitle: "Digital Growth",
@@ -358,6 +367,7 @@ export const SERVICES: ServiceItem[] = [
   },
   {
     slug: "staffing-hiring-solutions",
+    artwork: "people",
     index: "09",
     title: "Staffing & Hiring Solutions",
     shortTitle: "Staffing & Bench",
