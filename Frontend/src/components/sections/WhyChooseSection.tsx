@@ -60,10 +60,7 @@ export function WhyChooseSection() {
       <div className="relative mx-auto max-w-[1280px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
           <div>
-            <span className="font-mono-label text-vortex">
-              [ Why Vortexcubes ]
-            </span>
-            <h2 className="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
               Built like a product partner.
             </h2>
           </div>

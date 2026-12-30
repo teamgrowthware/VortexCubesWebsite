@@ -16,10 +16,7 @@ export function IndustriesSection() {
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-4 pb-10 sm:flex-row sm:items-end">
           <div>
-            <span className="font-mono-label text-vortex">
-              [ 08 / Industries ]
-            </span>
-            <h2 className="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
+            <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
               Built for 12 sectors.
             </h2>
           </div>

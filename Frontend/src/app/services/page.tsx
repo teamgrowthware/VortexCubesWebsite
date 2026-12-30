@@ -17,7 +17,6 @@ export default function ServicesPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ SERVICES ECOSYSTEM ]"
         title="Full-spectrum technology services built around measurable business outcomes."
         description="Every service integrates seamlessly under one accountable engineering, design, staffing, and growth roof."
         primaryCta={{ label: "Start a Project", href: "/contact" }}

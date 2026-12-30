@@ -30,9 +30,6 @@ export function GlobalPartnershipsSection() {
         <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-10">
           {/* Left editorial narrative & interactive market selector */}
           <div className="lg:col-span-6 space-y-6">
-            <span className="font-mono-label text-vortex">
-              [ 02 / Global Reach ]
-            </span>
             <h2 className="font-display text-4xl font-semibold leading-[1.06] tracking-[-0.035em] text-white sm:text-5xl">
               {SITE.globalHeadline}
             </h2>

@@ -64,9 +64,6 @@ export function TechEcosystemSection({ expanded = false }: { expanded?: boolean 
         {/* Top split: compact heading + Animated Orbital Technology Hub */}
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
-            <span className="font-mono-label text-vortex">
-              [ 07 / Technology Hub ]
-            </span>
             <h2 className="font-display text-4xl font-semibold leading-[1.04] tracking-[-0.035em] text-white sm:text-5xl">
               One connected stack. Every modern layer.
             </h2>

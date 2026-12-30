@@ -18,7 +18,6 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ CONTACT & LEAD INQUIRY ]"
         title="Let's build something extraordinary together."
         description="Share your product goals, timeline, or partnership model. Our leadership team responds promptly with practical recommendations."
       />

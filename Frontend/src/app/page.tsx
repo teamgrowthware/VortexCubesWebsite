@@ -106,13 +106,10 @@ export default async function HomePage() {
       {/* 03 · VISUAL PILLAR BENTO + WHO WE SERVE */}
       <section className="relative bg-obsidian py-20 text-white sm:py-28">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
-          <span className="font-mono-label text-vortex">
-            [ 03 / What We Build ]
-          </span>
           <ScrollRevealHeading
             theme="dark"
             text="Design, engineering, AI & growth — delivered as one visual-first product studio."
-            className="mt-4 max-w-4xl text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1.1] text-white"
+            className="max-w-4xl text-[clamp(1.9rem,3.6vw,3.2rem)] leading-[1.1] text-white"
           />
 
           {/* 4-Card Dark Mockup Showcase Bento */}
@@ -220,8 +217,7 @@ export default async function HomePage() {
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
           <div className="flex flex-col justify-between gap-4 pb-10 sm:flex-row sm:items-end">
             <div>
-              <span className="font-mono-label text-vortex">[ 13 / Insights ]</span>
-              <h2 className="mt-2 font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
+              <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
                 Playbooks & engineering notes.
               </h2>
             </div>
@@ -272,10 +268,7 @@ export default async function HomePage() {
       <section className="relative overflow-hidden bg-obsidian py-28 text-white sm:py-36">
         <LazyCtaVortexFieldScene />
         <div className="relative z-10 mx-auto max-w-[960px] px-6 text-center sm:px-10">
-          <span className="font-mono-label text-vortex">
-            [ 15 / Let&apos;s Engineer What&apos;s Next ]
-          </span>
-          <h2 className="mt-4 font-display text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-white">
+          <h2 className="font-display text-[clamp(2.3rem,4.9vw,4.15rem)] font-semibold leading-[1.04] tracking-[-0.04em] text-white">
             Have an Idea? Let&apos;s Engineer Something Extraordinary.
           </h2>
           <div className="mt-9 flex flex-wrap items-center justify-center gap-3.5">

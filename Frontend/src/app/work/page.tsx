@@ -16,7 +16,6 @@ export default function WorkPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ OUR WORK / PORTFOLIO ]"
         title="Real interfaces, shipped products & verified campaign growth."
         description="Every project screenshot below is extracted directly from our supplied Company Profile, and every marketing metric comes straight from our Agency Portfolio report."
         primaryCta={{ label: "Have a Similar Idea? Let's Build It", href: "/contact" }}

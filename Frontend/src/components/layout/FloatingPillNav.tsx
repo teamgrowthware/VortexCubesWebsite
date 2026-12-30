@@ -193,7 +193,6 @@ function Navigation({pathname}:{pathname:string}){
           >
             <div className="flex min-h-full flex-col justify-between px-6 pb-8 pt-28">
               <div className="flex flex-col gap-1">
-                <span className="font-mono-label mb-3 text-vortex">[ NAVIGATION ]</span>
                 {[
                   { label: "Home", href: "/" },
                   ...MAIN_NAV,

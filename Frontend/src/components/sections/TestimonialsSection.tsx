@@ -19,8 +19,7 @@ export function TestimonialsSection() {
         <div className="mx-auto max-w-[960px] px-6 sm:px-10">
           <div className="mb-8 flex items-end justify-between">
             <div>
-              <span className="font-mono-label text-vortex">[ 12 / Testimonials ]</span>
-              <h2 className="mt-2 font-display text-3xl font-semibold text-white sm:text-4xl">
+              <h2 className="font-display text-3xl font-semibold text-white sm:text-4xl">
                 Client Voices
               </h2>
             </div>

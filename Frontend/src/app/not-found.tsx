@@ -4,8 +4,7 @@ import { ArrowLeft } from "lucide-react";
 export default function NotFound() {
   return (
     <section className="flex min-h-[82vh] flex-col items-center justify-center bg-obsidian px-6 text-center text-white">
-      <p className="font-mono-label text-vortex">[ 404 / Route Not Found ]</p>
-      <h1 className="mt-4 font-display text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
+      <h1 className="font-display text-5xl font-semibold tracking-[-0.04em] sm:text-6xl">
         This page stepped out of orbit.
       </h1>
       <p className="mt-4 max-w-md text-sm text-zinc-400">

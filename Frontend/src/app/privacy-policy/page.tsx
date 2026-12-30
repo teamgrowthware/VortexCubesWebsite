@@ -14,7 +14,6 @@ export default function PrivacyPolicyPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ LEGAL ]"
         title="Privacy Policy"
         description="Effective date: December 2026. Transparency regarding how Vortexcubes handles inquiry data and website analytics."
       />

@@ -18,7 +18,6 @@ export default async function InsightsPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ INSIGHTS & ARTICLES ]"
         title="Practical thinking on software, AI & digital growth."
         description="Notes from our engineering, design, and growth teams on building reliable digital products that convert and scale."
       />

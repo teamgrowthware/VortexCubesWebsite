@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { ArrowRight, CheckCircle2, Loader2, Mail } from "lucide-react";
+import { ArrowRight, CheckCircle2, Loader2 } from "lucide-react";
 
 export function NewsletterSection() {
   const [email, setEmail] = useState("");
@@ -52,10 +52,6 @@ export function NewsletterSection() {
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
         <div className="grid items-center gap-8 rounded-3xl border border-white/10 bg-graphite/80 p-7 sm:p-10 lg:grid-cols-12">
           <div className="space-y-2.5 lg:col-span-6">
-            <span className="inline-flex items-center gap-1.5 font-mono-label text-vortex">
-              <Mail className="h-3.5 w-3.5" />
-              [ Newsletter ]
-            </span>
             <h2 className="font-display text-2xl font-semibold tracking-[-0.03em] text-white sm:text-3xl">
               Engineering, AI & growth notes — no spam.
             </h2>

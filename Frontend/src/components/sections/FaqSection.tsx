@@ -13,7 +13,6 @@ export function FaqSection({ items = FAQS }: { items?: FaqItem[] }) {
     <section className="relative bg-obsidian py-20 text-white sm:py-24">
       <div className="mx-auto max-w-[960px] px-6 sm:px-10">
         <div className="mb-10 space-y-2 text-center">
-          <span className="font-mono-label text-vortex">[ 14 / FAQ ]</span>
           <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
             Quick answers.
           </h2>

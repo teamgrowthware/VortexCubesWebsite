@@ -7,9 +7,6 @@ export function StartupPartnershipsSection() {
       <div className="bg-arch-grid-dark pointer-events-none absolute inset-0 opacity-35" />
       <div className="relative mx-auto max-w-[1280px] px-6 sm:px-10">
         <div className="mx-auto max-w-2xl text-center space-y-3">
-          <span className="font-mono-label text-vortex">
-            [ 10 / Startups & Partnerships ]
-          </span>
           <h2 className="font-display text-4xl font-semibold leading-[1.05] tracking-[-0.035em] text-white sm:text-5xl">
             More Than Just Development.
           </h2>

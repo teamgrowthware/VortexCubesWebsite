@@ -32,9 +32,6 @@ export function FeaturedPortfolioSection({
       <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
           <div className="space-y-2">
-            <span className="font-mono-label text-vortex">
-              [ 05 / Selected Work ]
-            </span>
             <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
               Real product mockups.
             </h2>

@@ -32,18 +32,6 @@ export function HeroSection() {
       <div className="relative mx-auto grid w-full max-w-[1280px] flex-1 items-center gap-1 sm:gap-8 px-6 py-4 sm:px-10 lg:grid-cols-12 lg:gap-6">
         {/* Left editorial typography (renders immediately for crisp LCP) */}
         <div className="relative z-10 lg:col-span-6 xl:col-span-6">
-          <motion.div
-            initial={{ opacity: 0, y: 14 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.45 }}
-            className="mb-6 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[0.04] px-3.5 py-1.5"
-          >
-            <span className="h-1.5 w-1.5 rounded-full bg-vortex" />
-            <span className="font-mono-label text-vortex-soft">
-              [ 01 / Global Technology Partner ]
-            </span>
-          </motion.div>
-
           <h1 className="font-display text-[clamp(2.15rem,4.6vw,4.15rem)] font-semibold leading-[1.03] tracking-[-0.04em] text-white"
           >
             Turning Ambitious{" "}

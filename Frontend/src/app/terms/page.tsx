@@ -14,7 +14,6 @@ export default function TermsPage() {
   return (
     <>
       <PageHero
-        eyebrow="[ LEGAL ]"
         title="Terms & Conditions"
         description="Effective date: December 2026. Guidelines governing use of this website and service inquiries."
       />
