@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 
 import { useState } from "react";
 import Link from "next/link";
@@ -37,6 +38,7 @@ export function NewsletterSection() {
         setFeedback(json.error || "Subscription failed. Please try again.");
         return;
       }
+      trackEvent("newsletter_signup", "newsletter");
       setStatus("success");
       setFeedback(json.message);
       setEmail("");

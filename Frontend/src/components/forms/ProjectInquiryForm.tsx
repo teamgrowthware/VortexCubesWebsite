@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
@@ -54,6 +55,7 @@ export function ProjectInquiryForm() {
         setServerError(json.error || "Unable to submit right now.");
         return;
       }
+      trackEvent("generate_lead", "project");
       setSuccessInfo({ referenceId: json.referenceId, message: json.message });
       reset();
     } catch {

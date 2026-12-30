@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useLightweight } from "../three/useWebGLReady";
 import dynamic from "next/dynamic";
-import { AnimatePresence, motion } from "motion/react";
+import { useInView, AnimatePresence, motion } from "motion/react";
 import { Globe2, Clock3, MapPin } from "lucide-react";
 import { GLOBAL_MARKETS, SITE } from "@/content/site";
 import { cn } from "@/lib/utils";
@@ -15,7 +15,9 @@ const GlobalArcGlobe = dynamic(() => import("@/components/three/GlobalArcGlobe")
 });
 
 export function GlobalPartnershipsSection() {
- const light=useLightweight();
+  const light = useLightweight();
+  const globe = useRef<HTMLDivElement>(null);
+  const near = useInView(globe, { once: true, margin: "400px" });
   const [selectedCode, setSelectedCode] = useState(GLOBAL_MARKETS[0].code);
   const active =
     GLOBAL_MARKETS.find((m) => m.code === selectedCode) ?? GLOBAL_MARKETS[0];
@@ -130,7 +132,7 @@ export function GlobalPartnershipsSection() {
           </div>
 
           {/* Right interactive 3D Dotted Globe */}
-          <div className="relative lg:col-span-6">
+          <div ref={globe} className="relative lg:col-span-6">
             <div className="relative rounded-3xl border border-white/10 bg-gradient-to-b from-graphite/50 to-obsidian p-4 sm:p-6">
               <div className="mb-2 flex items-center justify-between text-[11px] font-mono text-zinc-500">
                 <span className="inline-flex items-center gap-1.5">
@@ -142,7 +144,7 @@ export function GlobalPartnershipsSection() {
                   Drag to rotate
                 </span>
               </div>
-              {light ? <GlobeFallback activeMarket={active} /> : <GlobalArcGlobe activeMarket={active} />}
+              {light || !near ? <GlobeFallback activeMarket={active} /> : <GlobalArcGlobe activeMarket={active} />}
             </div>
           </div>
         </div>

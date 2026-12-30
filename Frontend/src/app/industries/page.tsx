@@ -1,3 +1,4 @@
+import Link from "next/link";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { HalftoneDivider } from "@/components/motion/HalftoneDivider";
@@ -49,6 +50,7 @@ export default function IndustriesPage() {
                     </li>
                   ))}
                 </ul>
+                <Link className="mt-5 inline-block text-sm text-vortex hover:underline" href={`/industries/${ind.id}`}>Explore {ind.name} &rarr;</Link>
               </div>
             ))}
           </div>

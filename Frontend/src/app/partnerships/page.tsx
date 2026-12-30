@@ -1,3 +1,6 @@
+import { MarketLinks } from "@/components/sections/DeliveryPage";
+import { marketLanguages } from "@/content/delivery";
+import { getSiteUrl } from "@/lib/utils";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Handshake } from "lucide-react";
@@ -6,12 +9,14 @@ import { HalftoneDivider } from "@/components/motion/HalftoneDivider";
 import { GlobalPartnershipsSection } from "@/components/sections/GlobalPartnershipsSection";
 import { buildMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = buildMetadata({
+const meta = buildMetadata({
   title: "Partnerships & White-Label Development | Vortexcubes",
   description:
     "Scale your agency or business with Vortexcubes' NDA-protected white-label development, dedicated engineering pods, staff augmentation, and global technology partnerships.",
   path: "/partnerships",
 });
+
+export const metadata: Metadata = { ...meta, alternates: { ...meta.alternates, languages: marketLanguages(getSiteUrl()) } };
 
 export default function PartnershipsPage() {
   return (
@@ -99,6 +104,7 @@ export default function PartnershipsPage() {
 
       <HalftoneDivider direction="light-to-dark" />
       <GlobalPartnershipsSection />
+      <MarketLinks />
     </>
   );
 }

@@ -20,7 +20,7 @@ export function buildMetadata({
   return {
     title,
     description,
-    verification: { google: process.env.GOOGLE_SITE_VERIFICATION },
+    verification: { google: process.env.GOOGLE_SITE_VERIFICATION?.trim() || undefined },
     keywords: [
       "Vortexcubes",
       "software development company Indore",
@@ -67,6 +67,7 @@ export function buildOrganizationSchema() {
   return {
     "@context": "https://schema.org",
     "@type": "Organization",
+    "@id": siteUrl + "/#organization",
     name: SITE.name,
     url: siteUrl,
     logo: `${siteUrl}/brand/vc-logo-dark.jpg`,

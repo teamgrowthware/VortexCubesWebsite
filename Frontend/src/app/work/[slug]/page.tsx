@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Image from "next/image";
+import { ProjectViewer } from "@/components/portfolio/ProjectViewer";
+import { ClientVideos } from "@/components/portfolio/ClientVideos";
 import { notFound } from "next/navigation";
 import { ArrowLeft, ArrowRight, CheckCircle2 } from "lucide-react";
 import { getProjectBySlug, PROJECTS } from "@/content/projects";
@@ -66,39 +67,15 @@ export default async function ProjectDetailPage({
             {project.overview}
           </p>
 
-          {/* Hero visual frame */}
-          <div
-            className="mt-12 overflow-hidden rounded-3xl border border-white/12 p-5 sm:p-10"
-            style={{
-              background: `radial-gradient(circle at 50% 0%, ${project.accentHex}30, #121216)`,
-            }}
-          >
-            <div className="mx-auto max-w-[920px] overflow-hidden rounded-2xl border border-white/10 bg-graphite/80 shadow-[0_30px_90px_rgba(0,0,0,0.5)]">
-              <div className="flex items-center gap-1.5 border-b border-white/10 bg-zinc-900 px-4 py-2.5">
-                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
-                <span className="h-2.5 w-2.5 rounded-full bg-zinc-300" />
-                <span className="ml-3 font-mono text-[11px] text-zinc-400">
-                  {project.title} — verified project capture
-                </span>
-              </div>
-              <div className="relative aspect-[16/11] w-full overflow-hidden bg-graphite/80">
-                <Image
-                  src={project.image}
-                  alt={`${project.title} interface screenshot`}
-                  fill
-                  priority
-                  sizes="(max-width: 1024px) 100vw, 920px"
-                  className="object-cover object-top"
-                />
-              </div>
-            </div>
-            <p className="mt-4 text-center font-mono text-[11px] text-zinc-500">
-              {project.sourceNote}
-            </p>
+          <ProjectViewer project={project} />
+          <div className="mt-10 grid gap-4 border-t border-white/10 pt-9 md:grid-cols-[1fr_2fr]">
+            <h2 className="font-display text-3xl font-semibold">What changed</h2>
+            <div><p className="text-lg leading-relaxed text-zinc-200">{project.outcome}</p>
+            {project.results?.length ? <dl className="mt-5 flex flex-wrap gap-8">{project.results.map(result=><div key={result.label}><dt className="text-zinc-400">{result.label}</dt><dd className="text-2xl text-vortex-soft">{result.value}</dd>{result.note&&<dd className="text-sm">{result.note}</dd>}</div>)}</dl>:null}</div>
           </div>
         </div>
       </section>
+      <ClientVideos projectSlug={slug} />
 
       <HalftoneDivider direction="dark-to-light" />
 
@@ -135,19 +112,6 @@ export default async function ProjectDetailPage({
                     </li>
                   ))}
                 </ul>
-                {project.secondaryImage && (
-                  <div className="mt-6 overflow-hidden rounded-2xl border border-hairline-light">
-                    <div className="relative aspect-[4/3] w-full">
-                      <Image
-                        src={project.secondaryImage}
-                        alt={`${project.title} additional view`}
-                        fill
-                        sizes="360px"
-                        className="object-cover object-top"
-                      />
-                    </div>
-                  </div>
-                )}
                 <Link
                   href="/contact"
                   className="mt-6 flex w-full items-center justify-center gap-2 rounded-full bg-vortex px-6 py-3.5 text-sm font-semibold text-white transition-colors hover:bg-vortex-hover"

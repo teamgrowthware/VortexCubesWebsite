@@ -16,6 +16,8 @@ export interface ProjectItem {
   surfaceTint: string;
   image: string;
   secondaryImage?: string;
+  gallery?: string[];
+  outcome: string;
   summary: string;
   overview: string;
   problem: string;
@@ -42,6 +44,8 @@ export const PROJECT_CATEGORIES: ProjectCategory[] = [
 export const PROJECTS: ProjectItem[] = [
   {
     slug: "cloudpages",
+    outcome: "Agencies can compare hosting features and find Git, migration and PHP controls from one product overview.",
+    liveUrl: "https://cloudpages.cloud/",
     title: "CloudPages",
     category: "SaaS",
     industry: "Cloud Hosting & DevOps",
@@ -72,6 +76,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "prospectss",
+    outcome: "Marketers can compare plans and review which outreach tools and extensions each tier includes.",
     title: "Prospectss",
     category: "SaaS",
     industry: "Growth & Marketing SaaS",
@@ -102,6 +107,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "summoner-web4",
+    outcome: "Visitors can explore the DAO, inspect token trends and open editorial insights from a single product page.",
     title: "Summoner",
     category: "Web4",
     industry: "Web3 / Web4 & DAO",
@@ -132,6 +138,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "levy-electric-scooters",
+    outcome: "Shoppers can configure a scooter and find repair support without leaving the store.",
+    liveUrl: "https://www.levyelectric.com/",
     title: "Levy Electric Scooters",
     category: "Web & E-commerce",
     industry: "Mobility & E-commerce",
@@ -162,6 +170,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "mindful-alive",
+    outcome: "Readers can follow a numbered path through brain-training topics and choose a lesson from the editorial grid.",
     title: "Mindful Alive",
     category: "Editorial & Brand",
     industry: "Education & Wellness",
@@ -192,6 +201,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "chocolate-brown-warkworth",
+    outcome: "Guests can go straight to dining, catering, cake orders or corporate gifts from the homepage.",
+    liveUrl: "https://chocolatebrown.nz/",
     title: "Chocolate Brown",
     category: "Web & E-commerce",
     industry: "Hospitality & Café",
@@ -222,6 +233,8 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "echoes-of-angels",
+    outcome: "Readers can discover the book and sign up for the starter library from the same launch experience.",
+    liveUrl: "https://www.jsmorin.com/short-story/echoes-of-angels/",
     title: "Echoes of Angels · J.S. Morin",
     category: "Editorial & Brand",
     industry: "Publishing & Entertainment",
@@ -251,6 +264,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "small-homes-big-living",
+    outcome: "Homeowners can review the design, permit and construction stages before requesting a consultation.",
     title: "Small Homes. Big Living.",
     category: "Web & E-commerce",
     industry: "Real Estate & Housing",
@@ -279,6 +293,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     slug: "landscaping-floral-botanical",
+    outcome: "The collection gives visitors a direct path to request a landscaping quote, explore floral events or browse plants.",
     title: "Service & Lifestyle Web Collection",
     category: "Web & E-commerce",
     industry: "Home Services, Events & Retail",
@@ -287,6 +302,7 @@ export const PROJECTS: ProjectItem[] = [
     surfaceTint: "#F7FEE7",
     image: "/projects/landscaping-main.webp",
     secondaryImage: "/projects/floral-events-main.webp",
+    gallery: ["/projects/botanical-store-main.webp"],
     summary: "Bespoke web experiences across landscaping services, floral events, and botanical retail.",
     overview:
       "A collection of industry-specific digital storefronts and local service sites crafted for clean visual trust, quick catalog browsing, and direct inquiries.",

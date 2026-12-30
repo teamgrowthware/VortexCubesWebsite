@@ -1,4 +1,5 @@
 "use client";
+import { trackEvent } from "@/lib/analytics";
 
 import { useState } from "react";
 import { ArrowRight, Calendar, CheckCircle2, Clock3, Globe2, Loader2, MessageCircle } from "lucide-react";
@@ -84,6 +85,7 @@ export function ConsultationForm() {
         setError(json.error || "Unable to book right now. Please try WhatsApp.");
         return;
       }
+      trackEvent("generate_lead", "consultation");
       setConfirmedRef(json.referenceId);
     } catch {
       setError("Network error. Please try again or reach us via WhatsApp.");

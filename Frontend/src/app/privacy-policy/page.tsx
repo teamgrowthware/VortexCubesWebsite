@@ -35,7 +35,7 @@ export default function PrivacyPolicyPage() {
           <div>
             <h2 className="font-display text-2xl font-semibold text-white">3. Data Security & Retention</h2>
             <p className="mt-2">
-              We store your inquiry and any consultation preferences in our database. Our email provider may process inquiry notifications. If you subscribe, we store your email and signup time. Contact us to unsubscribe. With your permission, Google Analytics measures page visits. You can change your choice below. The FAQ assistant matches questions in your browser. If you opt into AI answers, your question is sent to our model provider. Information is retained only as long as necessary to fulfill business inquiries, contractual obligations, or legal requirements.
+              We store your inquiry and any consultation preferences in our database. Our email provider may process inquiry notifications. If you subscribe, we store your email and signup time. Contact us to unsubscribe. With your permission, Google Analytics measures page visits, contact link clicks and successful form submissions. Our custom events report the contact method without the contents of your form. You can change your choice below. The FAQ assistant matches questions in your browser. If you opt into AI answers, your question is sent to our model provider. Information is retained only as long as necessary to fulfill business inquiries, contractual obligations, or legal requirements.
             </p>
           </div>
           <div>

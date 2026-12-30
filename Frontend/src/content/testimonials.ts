@@ -6,6 +6,12 @@ export interface Testimonial {
   quote: string;
   projectSlug?: string;
   verified: true;
+  video?: {
+    src: string;
+    captions: string;
+    poster?: string;
+    language: string;
+  };
 }
 
 /**

@@ -1,3 +1,5 @@
+import { RedesignComparison } from "@/components/portfolio/ProjectViewer";
+import { ClientVideos } from "@/components/portfolio/ClientVideos";
 import type { Metadata } from "next";
 import { PageHero } from "@/components/sections/PageHero";
 import { HalftoneDivider } from "@/components/motion/HalftoneDivider";
@@ -17,17 +19,19 @@ export default function WorkPage() {
     <>
       <PageHero
         artwork="work"
-        title="Real interfaces, shipped products & verified campaign growth."
-        description="Every project screenshot below is extracted directly from our supplied Company Profile, and every marketing metric comes straight from our Agency Portfolio report."
-        primaryCta={{ label: "Have a Similar Idea? Let's Build It", href: "/contact" }}
+        title="Explore the work behind each launch."
+        description="Browse product screens, compare our homepage redesign and see what individual campaigns delivered."
+        primaryCta={{ label: "Compare the redesign", href: "#redesign" }}
+        secondaryCta={{ label: "Campaign results", href: "#campaigns" }}
       />
       <HalftoneDivider direction="dark-to-light" />
       <div className="pt-8 bg-alabaster">
         <FeaturedPortfolioSection showAll />
       </div>
       <HalftoneDivider direction="light-to-dark" />
+      <RedesignComparison />
+      <ClientVideos />
       <GrowthProofSection />
     </>
   );
 }
-

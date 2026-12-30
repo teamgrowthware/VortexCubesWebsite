@@ -130,12 +130,22 @@ try {
     (m) => new URL(m[1]).pathname,
   );
   assert.ok(routes.length >= 30);
+  assert.equal(routes.filter(p => p.startsWith("/industries/")).length, 12);
+  assert.equal(routes.filter(p => p.startsWith("/partnerships/")).length, 6);
   const links = new Set();
   const artworkPages = new Map();
   for (const path of routes) {
     const r = await fetch(root + path);
     assert.equal(r.status, 200, path);
     const html = await r.text();
+    if (path.startsWith("/industries/") || path.startsWith("/partnerships/")) {
+      const canonical = html.match(/<link rel="canonical" href="([^"]+)"/)?.[1];
+      assert.ok(canonical && new URL(canonical).pathname === path, path);
+      assert.ok(html.includes('"@type":"Service"') && html.includes('"@type":"BreadcrumbList"'), path);
+    }
+    if (path === "/partnerships" || path.startsWith("/partnerships/")) {
+      assert.equal((html.match(/hreflang="/gi) ?? []).length, 7, path);
+    }
     const scene = html.match(/data-scene="([^"]+)"/)?.[1];
     if (path === "/services" || path.startsWith("/services/")) {
       assert.ok(scene, `Missing service artwork on ${path}`);
@@ -227,6 +237,25 @@ try {
     (await admin()).leads.filter((l) => l.delivery === "Failed").length,
     2,
   );
+  const portfolio = await browser.newPage({ reducedMotion: "reduce" });
+  await portfolio.goto(root + "/work");
+  const comparison = portfolio.getByRole("slider", {name: "Before and after comparison"});
+  await comparison.press("Home");
+  assert.equal(await comparison.inputValue(), "0");
+  await comparison.press("End");
+  assert.equal(await comparison.inputValue(), "100");
+  await portfolio.getByRole("button", { name: "Reset", exact: true }).click();
+  assert.equal(await comparison.inputValue(), "50");
+  await portfolio.goto(root + "/work/cloudpages");
+  const viewer = portfolio.getByRole("region", {name: "CloudPages project gallery"});
+  await viewer.getByRole("button", {name: "Mobile"}).click();
+  await viewer.getByRole("button", {name: "Next screenshot"}).click();
+  await viewer.getByText("2 / 2", {exact: true}).first().waitFor();
+  await viewer.getByRole("button", {name: "Enlarge"}).click();
+  await portfolio.getByRole("dialog").waitFor();
+  await portfolio.keyboard.press("Escape");
+  await portfolio.getByRole("dialog").waitFor({state:"hidden"});
+  await portfolio.close();
   assert.deepEqual(errors, []);
   console.log("Browser checks passed");
 } finally {

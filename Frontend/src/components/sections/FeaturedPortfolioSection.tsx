@@ -33,7 +33,7 @@ export function FeaturedPortfolioSection({
         <div className="flex flex-col justify-between gap-6 pb-10 lg:flex-row lg:items-end">
           <div className="space-y-2">
             <h2 className="font-display text-4xl font-semibold tracking-[-0.035em] text-white sm:text-5xl">
-              Real product mockups.
+              Project case studies
             </h2>
           </div>
 
@@ -44,11 +44,12 @@ export function FeaturedPortfolioSection({
                 <button
                   key={tab}
                   type="button"
+                  aria-pressed={active}
                   onClick={() => setCategory(tab)}
                   className={cn(
                     "relative rounded-full border px-4 py-1.5 text-xs font-medium transition-colors cursor-pointer sm:text-sm",
                     active
-                      ? "border-vortex text-white"
+                      ? "border-vortex text-black"
                       : "border-white/12 bg-graphite text-zinc-300 hover:border-white/30"
                   )}
                 >
@@ -79,7 +80,7 @@ export function FeaturedPortfolioSection({
               className="group overflow-hidden rounded-3xl border border-white/10 bg-graphite/80 p-3 transition-all duration-300 hover:-translate-y-1 hover:border-vortex/50 hover:shadow-[0_24px_60px_rgba(0,0,0,0.5)]"
             >
               <Link href={`/work/${project.slug}`} className="block">
-                <DeviceMockupFrame project={project} priority={idx < 3} />
+                <DeviceMockupFrame project={project} />
               </Link>
 
               <div className="flex items-center justify-between gap-3 px-2.5 pb-2 pt-4">
@@ -104,6 +105,10 @@ export function FeaturedPortfolioSection({
                 >
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
+              </div>
+              <div className="mx-2.5 mt-2 flex items-center justify-between gap-2 border-t border-white/10 py-3 text-sm">
+                <Link className="text-vortex-soft hover:underline" href={`/work/${project.slug}`}>Explore screens</Link>
+                {project.liveUrl && <a target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-zinc-200 hover:text-vortex" href={project.liveUrl}>Live site <ArrowUpRight size={15}/></a>}
               </div>
             </motion.article>
           ))}

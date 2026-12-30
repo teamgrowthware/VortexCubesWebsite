@@ -90,10 +90,10 @@ export function IndustriesSection() {
                 </div>
 
                 <Link
-                  href="/contact"
+                  href={`/industries/${active.id}`}
                   className="mt-8 inline-flex w-fit items-center gap-2 rounded-full bg-vortex px-5 py-2.5 text-sm font-semibold text-white hover:bg-vortex-hover"
                 >
-                  Build for {active.name}
+                  Explore {active.name}
                   <ArrowUpRight className="h-4 w-4" />
                 </Link>
               </motion.div>

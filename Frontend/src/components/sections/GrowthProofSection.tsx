@@ -5,7 +5,7 @@ import { GROWTH_CASES, RESTAURANT_CREATIVE_CLIENTS } from "@/content/projects";
 
 export function GrowthProofSection() {
   return (
-    <section className="relative overflow-hidden bg-obsidian py-20 text-white sm:py-28">
+    <section id="campaigns" className="scroll-mt-24 relative overflow-hidden bg-obsidian py-20 text-white sm:py-28">
       <div className="bg-arch-grid-dark pointer-events-none absolute inset-0 opacity-35" />
       <div className="relative mx-auto max-w-[1280px] px-6 sm:px-10">
         <div className="flex flex-col justify-between gap-4 pb-10 sm:flex-row sm:items-end">
@@ -110,6 +110,7 @@ export function GrowthProofSection() {
                   </div>
                 ))}
               </div>
+              <Link href={"/work/campaigns/"+gc.id} className="mt-6 inline-flex items-center gap-2 text-sm text-vortex-soft hover:underline" aria-label={"View results for "+gc.client}>View results <ArrowUpRight size={16}/></Link>
             </article>
           ))}
         </div>
