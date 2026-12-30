@@ -14,6 +14,7 @@ export default function TechnologiesPage() {
   return (
     <>
       <PageHero
+        artwork="tech"
         title="Proven tools chosen for performance, security, and maintainability."
         description="Click any technology node below to inspect how layers connect across web, mobile, AI, data, cloud infrastructure, and extended R&D labs."
         primaryCta={{ label: "Discuss Your Architecture", href: "/contact" }}

@@ -17,6 +17,7 @@ export default function PartnershipsPage() {
   return (
     <>
       <PageHero
+        artwork="trails"
         title="A quiet, dependable engineering backbone for agencies & growing teams."
         description="Extend your delivery bandwidth across SaaS, web, mobile, AI, design, and digital growth—without increasing fixed overhead."
         primaryCta={{ label: "Discuss a Partnership", href: "/contact" }}

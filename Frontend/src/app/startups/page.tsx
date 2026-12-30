@@ -16,6 +16,7 @@ export default function StartupsPage() {
   return (
     <>
       <PageHero
+        artwork="trails"
         title="Your Vision Deserves More Than Just Development."
         description="We partner with ambitious founders and growing businesses to transform raw ideas into scalable digital products built for real customers and sustainable momentum."
         primaryCta={{ label: "Let's Build Your Startup", href: "/contact" }}

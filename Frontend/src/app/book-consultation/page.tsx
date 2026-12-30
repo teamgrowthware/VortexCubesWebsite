@@ -18,6 +18,7 @@ export default function BookConsultationPage() {
   return (
     <>
       <PageHero
+        artwork="vortex"
         title="Schedule a focused 30-minute discovery call."
         description="Speak directly with our technical & product leadership to validate scope, architecture, timeline, and recommended engagement model."
       />

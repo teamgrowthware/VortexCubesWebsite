@@ -18,6 +18,7 @@ export default function ContactPage() {
   return (
     <>
       <PageHero
+        artwork="vortex"
         title="Let's build something extraordinary together."
         description="Share your product goals, timeline, or partnership model. Our leadership team responds promptly with practical recommendations."
       />

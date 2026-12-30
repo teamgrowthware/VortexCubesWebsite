@@ -17,6 +17,7 @@ export default function IndustriesPage() {
   return (
     <>
       <PageHero
+        artwork="globe"
         title="Technology tailored to real workflows across 12 industries."
         description="We pair cross-industry engineering rigor with practical solutions built around the actual bottlenecks of each sector."
         primaryCta={{ label: "Start a Conversation", href: "/contact" }}

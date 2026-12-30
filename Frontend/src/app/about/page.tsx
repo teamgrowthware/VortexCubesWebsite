@@ -19,6 +19,7 @@ export default function AboutPage() {
   return (
     <>
       <PageHero
+        artwork="cubes"
         title="A technology partner built for execution, clarity & long-term impact."
         description="Based in Indore, Madhya Pradesh, India, Vortexcubes unites software engineering, product design, digital growth, content creation, and staffing under one accountable roof."
         primaryCta={{ label: "Start a Project", href: "/contact" }}
