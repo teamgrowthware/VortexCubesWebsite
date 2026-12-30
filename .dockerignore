@@ -1,0 +1,10 @@
+node_modules
+.next
+.env*
+.data
+.git
+*.tsbuildinfo
+*.pem
+public/references
+coverage
+*.zip

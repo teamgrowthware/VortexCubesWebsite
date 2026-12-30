@@ -1,0 +1,20 @@
+services:
+  site:
+    build:
+      context: .
+      args:
+        NEXT_PUBLIC_SITE_URL: ${NEXT_PUBLIC_SITE_URL:-https://www.vortexcubes.com}
+        NEXT_PUBLIC_WHATSAPP_NUMBER: ${NEXT_PUBLIC_WHATSAPP_NUMBER:-917049820057}
+        NEXT_PUBLIC_AI_ENABLED: ${NEXT_PUBLIC_AI_ENABLED:-false}
+        NEXT_PUBLIC_GA_ID: ${NEXT_PUBLIC_GA_ID:-}
+        GOOGLE_SITE_VERIFICATION: ${GOOGLE_SITE_VERIFICATION:-}
+    env_file: .env.local
+    environment:
+      DATA_DIR: /site/.data
+    ports:
+      - "127.0.0.1:3000:3000"
+    volumes:
+      - site-data:/site/.data
+    restart: unless-stopped
+volumes:
+  site-data:

@@ -1,0 +1,24 @@
+# Vortexcubes
+
+Use a single Node 22.23+ server and persistent writable storage. SQLite stores submissions, newsletter consent timestamps and article edits in DATA_DIR/site.sqlite. Keep the whole data directory private. Use SQLite's backup command or stop the service before backing up the volume. Avoid ephemeral filesystems and multiple replicas.
+
+## Local preview
+
+1. Run `npm ci` and `npm run build`. Run `npm test` with Playwright Chromium installed. The test uses a separate database, disables external email and listens on loopback port 3674.
+2. Copy .env.example to .env.local if it does not exist. For ADMIN_TOKEN use an independent random key generated with `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`. Never commit this file.
+3. Run `npm start`. Open http://127.0.0.1:3000/admin and enter the key from .env.local. A missing key or one shorter than 32 characters disables access. The browser keeps it in component memory until sign-out or refresh.
+4. Use Leads to track follow-up and notification results. A submission is accepted once saved. Failed and Unconfigured notifications require manual follow-up. Subscribers lists opt-ins. Posts edits existing articles and creates new ones. Clear Publish to hide an article. Published changes appear on fresh page loads.
+5. When upgrading a local installation, place the former newsletter.json in DATA_DIR for a one-time import. For Docker, provision the file in the named volume before starting.
+
+## Production
+
+- Set the canonical HTTPS address in NEXT_PUBLIC_SITE_URL. Configure a verified sender and destination with CONTACT_FROM_EMAIL and CONTACT_TO_EMAIL. Set RESEND_API_KEY or SMTP_HOST, SMTP_USER, SMTP_PASS, SMTP_PORT and SMTP_SECURE. Send a test inquiry and verify both the inbox and the dashboard.
+- Supply NEXT_PUBLIC_GA_ID for opt-in analytics and GOOGLE_SITE_VERIFICATION for the Search Console HTML tag. Rebuild after changing these. Verify ownership and submit /sitemap.xml in Search Console. Check page views after allowing analytics on /privacy-policy.
+- Calendar links hold a requested time. Staff must confirm availability, then send the invitation.
+- FAQ search runs in the browser. Optional AI needs NEXT_PUBLIC_AI_ENABLED=true at build time, a trusted HTTPS chat completions URL in CHAT_ENDPOINT, CHAT_MODEL and optional CHAT_API_KEY on the server. Review provider privacy settings and set a spending cap. The browser sends only the opted-in question. The server adds public FAQs. AI failures fall back to FAQ search.
+- Use a separate production .env.local and a fresh admin key. Run `docker compose --env-file .env.local up -d --build`. Mount the named volume across upgrades. Keep an HTTPS reverse proxy in front of 127.0.0.1:3000, overwrite forwarding headers, limit request sizes, rate-limit API routes and restrict admin access. Point approved DNS records at the server after staging checks. Recheck mail, consent, booking and database recovery before launch.
+- The source archive omits credentials, local databases, the reference gallery and build outputs. The old Prisma schema is unused.
+
+## Content review
+
+The supplied company profile confirms 93+ international and 133+ domestic projects on page 5 and shows portfolio visuals on pages 8–11. The SEO and Meta report supports Hemish Lifestyle reach, clicks and spend and the Reels views and audience totals. Confirm the other campaign claims, detailed case narratives and permission for publication with the business. The testimonial list remains empty until attributed quotes are approved.

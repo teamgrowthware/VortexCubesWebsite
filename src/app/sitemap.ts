@@ -1,0 +1,53 @@
+import type { MetadataRoute } from "next";
+import { getSiteUrl } from "@/lib/utils";
+import { SERVICES } from "@/content/services";
+import { PROJECTS } from "@/content/projects";
+import { articles } from "@/lib/store";
+export const dynamic = "force-dynamic";
+
+export default function sitemap(): MetadataRoute.Sitemap {
+  const base = getSiteUrl();
+
+
+  const staticRoutes = [
+    "",
+    "/about",
+    "/services",
+    "/technologies",
+    "/industries",
+    "/work",
+    "/startups",
+    "/partnerships",
+    "/insights",
+    "/contact",
+    "/book-consultation",
+    "/privacy-policy",
+    "/terms",
+  ].map((path) => ({
+    url: `${base}${path}`,
+    changeFrequency: path === "" ? ("weekly" as const) : ("monthly" as const),
+    priority: path === "" ? 1 : path === "/work" || path === "/services" ? 0.9 : 0.75,
+  }));
+
+  const serviceRoutes = SERVICES.map((s) => ({
+    url: `${base}/services/${s.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  const projectRoutes = PROJECTS.map((p) => ({
+    url: `${base}/work/${p.slug}`,
+    changeFrequency: "monthly" as const,
+    priority: 0.85,
+  }));
+
+  const insightRoutes = articles().map(item => item.article).map((a) => ({
+    url: `${base}/insights/${a.slug}`,
+    lastModified: new Date(a.publishedAt),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticRoutes, ...serviceRoutes, ...projectRoutes, ...insightRoutes];
+}
+

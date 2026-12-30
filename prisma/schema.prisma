@@ -1,0 +1,79 @@
+// Optional Prisma Schema for Vortexcubes Dynamic Content & Lead Persistence
+// To enable: configure DATABASE_URL in .env, install prisma/@prisma/client, run `npx prisma migrate dev`
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Inquiry {
+  id              String   @id @default(cuid())
+  name            String
+  email           String
+  phone           String?
+  company         String?
+  projectType     String
+  budgetRange     String
+  engagementModel String
+  description     String
+  status          String   @default("new")
+  createdAt       DateTime @default(now())
+}
+
+model Project {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  title       String
+  category    String
+  summary     String
+  overview    String
+  problem     String
+  solution    String
+  design      String
+  development String
+  features    String[]
+  techStack   String[]
+  image       String
+  liveUrl     String?
+  featured    Boolean  @default(false)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Testimonial {
+  id          String   @id @default(cuid())
+  clientName  String
+  company     String
+  designation String
+  quote       String
+  projectSlug String?
+  verified    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+}
+
+model NewsletterSubscriber {
+  id           String   @id @default(cuid())
+  email        String   @unique
+  consent      Boolean  @default(true)
+  subscribedAt DateTime @default(now())
+}
+
+model ConsultationBooking {
+  id            String   @id @default(cuid())
+  name          String
+  email         String
+  company       String?
+  timezone      String
+  preferredDate String
+  preferredSlot String
+  topic         String
+  notes         String?
+  status        String   @default("requested")
+  createdAt     DateTime @default(now())
+}
+
