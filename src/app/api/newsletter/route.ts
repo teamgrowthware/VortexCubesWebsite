@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { db } from "@/lib/store";
+import { subscribe } from "@/lib/store";
 
 const newsletterSchema = z.object({
   email: z
@@ -28,9 +28,7 @@ export async function POST(req: NextRequest) {
     }
 
     const email = parsed.data.email.toLowerCase();
-    db()
-      .prepare("INSERT OR IGNORE INTO subscribers(email) VALUES (?)")
-      .run(email);
+    await subscribe(email);
     return NextResponse.json({
       ok: true,
       message:

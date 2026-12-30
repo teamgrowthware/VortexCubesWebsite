@@ -15,7 +15,7 @@ export async function generateMetadata({
   params: Promise<{ slug: string }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const article = articles().find(item => item.article.slug === slug)?.article;
+  const article = (await articles()).find(item => item.article.slug === slug)?.article;
   if (!article) return buildMetadata({ title: "Article Not Found", description: "", noIndex: true });
   return buildMetadata({
     title: `${article.title} | Vortexcubes Insights`,
@@ -30,7 +30,7 @@ export default async function InsightDetailPage({
   params: Promise<{ slug: string }>;
 }) {
   const { slug } = await params;
-  const article = articles().find(item => item.article.slug === slug)?.article;
+  const article = (await articles()).find(item => item.article.slug === slug)?.article;
   if (!article) notFound();
 
   const schema = {

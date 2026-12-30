@@ -1,4 +1,4 @@
-import { db } from "@/lib/store";
+import { saveLead,updateLead } from "@/lib/store";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { inquirySchema } from "@/lib/inquiry-schema";
@@ -101,10 +101,7 @@ export async function POST(req: NextRequest) {
       process.env.CONTACT_FROM_EMAIL || `noreply@vortexcubes.com`;
     const html = buildEmailHtml({ ...parsed.data, referenceId });
 
-    const sql = db();
-    sql
-      .prepare("INSERT INTO leads(id,details) VALUES(?,?)")
-      .run(referenceId, JSON.stringify(parsed.data));
+    await saveLead(referenceId,parsed.data);
     let deliveryMode = "Unconfigured";
     try {
       // Option A: Resend API
@@ -156,9 +153,7 @@ export async function POST(req: NextRequest) {
     } catch {
       deliveryMode = "Failed";
     }
-    sql
-      .prepare("UPDATE leads SET delivery=? WHERE id=?")
-      .run(deliveryMode, referenceId);
+    await updateLead(referenceId,"delivery",deliveryMode).catch(()=>console.error("Delivery status update failed"));
 
     return NextResponse.json({
       ok: true,

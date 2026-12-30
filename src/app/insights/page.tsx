@@ -14,7 +14,7 @@ export const metadata: Metadata = buildMetadata({
   path: "/insights",
 });
 
-export default function InsightsPage() {
+export default async function InsightsPage() {
   return (
     <>
       <PageHero
@@ -27,7 +27,7 @@ export default function InsightsPage() {
       <section className="bg-alabaster py-20 text-white sm:py-28">
         <div className="mx-auto max-w-[1280px] px-6 sm:px-10">
           <div className="grid gap-6 md:grid-cols-2">
-            {articles().map(item => item.article).map((article) => (
+            {(await articles()).map(item => item.article).map((article) => (
               <Link
                 key={article.slug}
                 href={`/insights/${article.slug}`}

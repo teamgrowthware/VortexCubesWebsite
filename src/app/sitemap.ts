@@ -5,7 +5,7 @@ import { PROJECTS } from "@/content/projects";
 import { articles } from "@/lib/store";
 export const dynamic = "force-dynamic";
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const base = getSiteUrl();
 
 
@@ -41,7 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.85,
   }));
 
-  const insightRoutes = articles().map(item => item.article).map((a) => ({
+  const insightRoutes = (await articles()).map(item => item.article).map((a) => ({
     url: `${base}/insights/${a.slug}`,
     lastModified: new Date(a.publishedAt),
     changeFrequency: "monthly" as const,

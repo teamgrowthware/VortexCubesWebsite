@@ -1,6 +1,6 @@
 import { timingSafeEqual } from "node:crypto";
 import { z } from "zod";
-import { db, articles } from "@/lib/store";
+import { dashboard, articles, savePost, updateLead } from "@/lib/store";
 
 const edit = z.discriminatedUnion("action", [
   z.object({
@@ -57,7 +57,7 @@ async function handle(request: Request) {
       { status: 401 },
     );
   }
-  const sql = db();
+
   if (request.method === "POST") {
     const input = edit.safeParse(await request.json().catch(() => null));
     if (!input.success)
@@ -67,41 +67,28 @@ async function handle(request: Request) {
       );
     const data = input.data;
     if (data.action === "lead") {
-      sql
-        .prepare("UPDATE leads SET status=? WHERE id=?")
-        .run(data.status, data.id);
+      await updateLead(data.id, "status", data.status);
     } else {
       if (
         data.create &&
-        articles(true).some((item) => item.article.slug === data.article.slug)
+        (await articles(true)).some(
+          (item) => item.article.slug === data.article.slug,
+        )
       ) {
         return Response.json(
           { error: "Choose a different slug." },
           { status: 409 },
         );
       }
-      sql
-        .prepare("INSERT OR REPLACE INTO posts VALUES (?,?,?)")
-        .run(
-          data.article.slug,
-          JSON.stringify(data.article),
-          Number(data.published),
-        );
+      await savePost(
+        { article: data.article, published: data.published },
+        Boolean(data.create),
+      );
     }
   }
-  return Response.json(
-    {
-      leads: sql
-        .prepare("SELECT * FROM leads ORDER BY rowid DESC")
-        .all()
-        .map((row) => ({ ...row, details: JSON.parse(String(row.details)) })),
-      subscribers: sql
-        .prepare("SELECT * FROM subscribers ORDER BY rowid DESC")
-        .all(),
-      posts: articles(true),
-    },
-    { headers: { "Cache-Control": "private, no-store" } },
-  );
+  return Response.json(await dashboard(), {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 }
 
 export { handle as GET, handle as POST };

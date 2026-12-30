@@ -50,7 +50,7 @@ const PILLAR_VISUALS = [
   },
 ];
 
-export default function HomePage() {
+export default async function HomePage() {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
@@ -235,7 +235,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-4">
-            {articles().slice(0,4).map(item=>item.article).map((article) => (
+            {(await articles()).slice(0,4).map(item=>item.article).map((article) => (
               <Link
                 key={article.slug}
                 href={`/insights/${article.slug}`}
