@@ -1,3 +1,4 @@
+import { submission } from "@/lib/submission";
 import { FAQS } from "@/content/faqs";
 import { SITE } from "@/content/site";
 
@@ -7,9 +8,9 @@ let reset = 0;
 export async function POST(request: Request) {
   const { CHAT_ENDPOINT, CHAT_MODEL, CHAT_API_KEY } = process.env;
   if (!CHAT_ENDPOINT || !CHAT_MODEL) return new Response(null, { status: 503 });
-  if (!request.headers.get("content-type")?.startsWith("application/json"))
-    return new Response(null, { status: 415 });
-  const question = (await request.json().catch(() => null))?.question;
+  const body = await submission(request,"assistant");
+  if (body instanceof Response) return body;
+  const question = body.question;
   if (typeof question !== "string" || !question.trim() || question.length > 250)
     return new Response(null, { status: 400 });
   if (Date.now() > reset) {

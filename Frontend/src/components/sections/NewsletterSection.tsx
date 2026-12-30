@@ -11,8 +11,9 @@ export function NewsletterSection() {
   const [status, setStatus] = useState<"idle" | "loading" | "success" | "error">("idle");
   const [feedback, setFeedback] = useState("");
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const website = new FormData(e.currentTarget).get("website") ?? "";
     setFeedback("");
     if (!email.trim()) {
       setStatus("error");
@@ -30,7 +31,7 @@ export function NewsletterSection() {
       const res = await fetch("/api/newsletter", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ email: email.trim(), consent: true }),
+        body: JSON.stringify({ email: email.trim(), website, consent: true }),
       });
       const json = await res.json();
       if (!res.ok) {
@@ -64,6 +65,7 @@ export function NewsletterSection() {
           </div>
 
           <form onSubmit={handleSubmit} noValidate className="space-y-3 lg:col-span-6">
+            <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
             <div className="flex flex-col gap-3 sm:flex-row">
               <input
                 type="email"

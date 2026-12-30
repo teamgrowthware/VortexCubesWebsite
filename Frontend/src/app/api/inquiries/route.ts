@@ -1,25 +1,9 @@
+import { submission } from "@/lib/submission";
 import { saveLead,updateLead } from "@/lib/store";
 import { NextRequest, NextResponse } from "next/server";
 import nodemailer from "nodemailer";
 import { inquirySchema } from "@/lib/inquiry-schema";
 import { SITE } from "@/content/site";
-
-// Lightweight per-IP rate limiter (best-effort in-process protection)
-const rateMap = new Map<string, { count: number; resetAt: number }>();
-const MAX_PER_WINDOW = 6;
-const WINDOW_MS = 10 * 60 * 1000;
-
-function checkRateLimit(ip: string) {
-  const now = Date.now();
-  const entry = rateMap.get(ip);
-  if (!entry || entry.resetAt < now) {
-    rateMap.set(ip, { count: 1, resetAt: now + WINDOW_MS });
-    return true;
-  }
-  if (entry.count >= MAX_PER_WINDOW) return false;
-  entry.count += 1;
-  return true;
-}
 
 function escapeHtml(s: string) {
   return s
@@ -62,22 +46,8 @@ function buildEmailHtml(data: {
 
 export async function POST(req: NextRequest) {
   try {
-    const ip =
-      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
-      req.headers.get("x-real-ip") ||
-      "unknown";
-
-    if (!checkRateLimit(ip)) {
-      return NextResponse.json(
-        {
-          error:
-            "Too many submissions. Please try again in a few minutes or message us on WhatsApp.",
-        },
-        { status: 429 },
-      );
-    }
-
-    const body = await req.json().catch(() => null);
+    const body = await submission(req, "inquiries");
+    if (body instanceof Response) return body;
     const parsed = inquirySchema.safeParse(body);
 
     if (!parsed.success) {
@@ -88,11 +58,6 @@ export async function POST(req: NextRequest) {
         },
         { status: 400 },
       );
-    }
-
-    // Silent spam drop if honeypot was filled
-    if (parsed.data.website && parsed.data.website.length > 0) {
-      return NextResponse.json({ ok: true, referenceId: "VC-SPAM" });
     }
 
     const referenceId = `VC-${crypto.randomUUID().slice(0, 8)}-${Date.now().toString(36).toUpperCase()}`;

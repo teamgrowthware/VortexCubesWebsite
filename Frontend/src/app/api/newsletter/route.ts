@@ -1,3 +1,4 @@
+import { submission } from "@/lib/submission";
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
 import { subscribe } from "@/lib/store";
@@ -17,7 +18,8 @@ const newsletterSchema = z.object({
 
 export async function POST(req: NextRequest) {
   try {
-    const body = await req.json().catch(() => null);
+    const body = await submission(req, "newsletter");
+    if (body instanceof Response) return body;
     const parsed = newsletterSchema.safeParse(body);
 
     if (!parsed.success) {

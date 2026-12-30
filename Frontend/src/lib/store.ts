@@ -1,3 +1,4 @@
+import { scheduleSnapshots } from "./sqlite-backup";
 import { get, put, list, BlobPreconditionFailedError } from "@vercel/blob";
 import { createHash } from "node:crypto";
 import type { InquiryInput } from "@/lib/inquiry-schema";
@@ -39,6 +40,7 @@ function db() {
       }
       conn.exec("PRAGMA user_version=1; COMMIT");
     }
+    if (process.env.NEXT_PHASE !== 'phase-production-build') scheduleSnapshots(conn,dir);
     database = conn;
     return conn;
   } catch (error) {

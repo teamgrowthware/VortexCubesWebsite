@@ -1,0 +1,27 @@
+name: Vortexcubes site health
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+  schedule:
+    - cron: "7,22,37,52 * * * *"
+    - cron: "13 2 * * *"
+permissions:
+  contents: read
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check production pages
+        shell: bash
+        run: |
+          if [ -d Frontend ]; then cd Frontend; fi
+          if [[ "$GITHUB_EVENT_NAME" == "workflow_dispatch" || "${{ github.event.schedule }}" == "13 2 * * *" ]]; then
+            node scripts/monitor.mjs --links
+          else
+            node scripts/monitor.mjs
+          fi

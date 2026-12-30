@@ -8,12 +8,20 @@ function subscribe(callback: () => void) {
   media.addEventListener("change", callback);
   return () => media.removeEventListener("change", callback);
 }
-export function useLightweight() {
-  return useSyncExternalStore(
-    subscribe,
-    () => window.matchMedia(query).matches,
-    () => true,
+function preferLightweight() {
+  const { connection } = navigator as Navigator & {
+    connection?: { saveData?: boolean; effectiveType?: string };
+  };
+  return (
+    window.matchMedia(query).matches ||
+    Boolean(connection?.saveData) ||
+    ["slow-2g", "2g"].includes(connection?.effectiveType ?? "") ||
+    !supportsGL()
   );
+}
+
+export function useLightweight() {
+  return useSyncExternalStore(subscribe, preferLightweight, () => true);
 }
 function supportsGL() {
   if (webgl === undefined) {

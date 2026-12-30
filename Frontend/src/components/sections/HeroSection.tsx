@@ -1,6 +1,7 @@
 "use client";
 
 import { useLightweight } from "../three/useWebGLReady";
+import { useEffect, useState } from "react";
 import dynamic from "next/dynamic";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -15,7 +16,19 @@ const VortexCoreScene = dynamic(() => import("@/components/three/VortexCoreScene
 });
 
 export function HeroSection() {
- const light=useLightweight();
+  const lightweight = useLightweight();
+  const [ready, setReady] = useState(false);
+  useEffect(() => {
+    if (lightweight || ready) return;
+    const start = () => setReady(true);
+    if (typeof window.requestIdleCallback === "function") {
+      const id = window.requestIdleCallback(start, { timeout: 1500 });
+      return () => window.cancelIdleCallback(id);
+    }
+    const timer = window.setTimeout(start, 350);
+    return () => window.clearTimeout(timer);
+  }, [lightweight, ready]);
+  const light = lightweight || !ready;
   return (
     <section className="relative flex min-h-[100svh] flex-col justify-between overflow-hidden bg-obsidian pt-24 text-white sm:pt-28">
       {/* Subtle architectural hairline grid & ambient glow */}

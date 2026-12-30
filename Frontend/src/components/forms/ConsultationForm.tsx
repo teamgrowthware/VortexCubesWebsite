@@ -46,8 +46,9 @@ export function ConsultationForm() {
   const [error, setError] = useState<string | null>(null);
   const [confirmedRef, setConfirmedRef] = useState<string | null>(null);
 
-  const onSubmit = async (e: React.FormEvent) => {
+  const onSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    const website = new FormData(e.currentTarget).get("website") ?? "";
     setError(null);
     if (!name.trim() || !email.trim() || !date) {
       setError("Please fill your name, email, and preferred date.");
@@ -77,7 +78,7 @@ export function ConsultationForm() {
           budgetRange: "Flexible / Monthly Retainer",
           engagementModel: "Discovery / Technical Consultation",
           description,
-          website: "",
+          website,
         }),
       });
       const json = await res.json();
@@ -142,7 +143,8 @@ export function ConsultationForm() {
       onSubmit={onSubmit}
       className="space-y-6 rounded-3xl border border-white/10 bg-graphite/85 p-6 sm:p-9"
     >
-      <div className="border-b border-white/10 pb-4">
+      <input type="text" name="website" tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+            <div className="border-b border-white/10 pb-4">
         <p className="font-mono-label text-vortex">30-Minute Discovery Call</p>
         <h2 className="mt-1 font-display text-2xl font-semibold text-white">
           Pick a time that fits your timezone.
